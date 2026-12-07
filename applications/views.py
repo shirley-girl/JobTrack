@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db import transaction
 from django.core.paginator import Paginator
 from django.db.models import Q
 from .models import JobApplication, ApplicationHistory
 from .forms import JobApplicationForm
+from django.http import JsonResponse
 # Create your views here..
 
 @login_required
@@ -171,3 +173,111 @@ def application_delete(request, pk):
         'application': application
     })
 
+#creating kanban
+
+@login_required
+def application_kanban(request):
+    # Retrieve only the logged-in user's applications.
+    applications = JobApplication.objects.filter(
+        user=request.user
+    ).order_by('-updated_at')
+
+    # Retrieve available statuses from the model.
+    status_choices = JobApplication._meta.get_field('status').choices
+
+    # Create an empty group for each status.
+    application_groups = {
+        status_value: []
+        for status_value, status_label in status_choices
+    }
+
+    # Group applications according to their status.
+    for application in applications:
+        application_groups[application.status].append(application)
+
+    # Prepare the columns for the template.
+    kanban_columns = []
+
+    for status_value, status_label in status_choices:
+        kanban_columns.append({
+            'value': status_value,
+            'label': status_label,
+            'applications': application_groups[status_value],
+        })
+
+    context = {
+        'kanban_columns': kanban_columns,
+        'status_choices': status_choices,
+    }
+
+    return render(
+        request,
+        'applications/application_kanban.html',
+        context
+    )
+
+
+@login_required
+def update_application_status(request, pk):
+    if request.method != 'POST':
+        return JsonResponse(
+            {
+                'success': False,
+                'message': 'Invalid request method.'
+            },
+            status=405
+        )
+
+    # Ensure the application belongs to the logged-in user.
+    application = get_object_or_404(
+        JobApplication,
+        pk=pk,
+        user=request.user
+    )
+
+    new_status = request.POST.get('status')
+
+    # Validate the submitted status.
+    valid_statuses = dict(
+        JobApplication._meta.get_field('status').choices
+    )
+
+    if new_status not in valid_statuses:
+        return JsonResponse(
+            {
+                'success': False,
+                'message': 'Invalid application status.'
+            },
+            status=400
+        )
+
+    old_status = application.status
+
+    # Do not create history records for unchanged statuses.
+    if old_status == new_status:
+        return JsonResponse({
+            'success': True,
+            'message': 'Application status is unchanged.',
+            'status': valid_statuses[new_status],
+        })
+
+    # Save the status update and history together.
+    with transaction.atomic():
+        application.status = new_status
+        application.save(update_fields=['status', 'updated_at'])
+
+        ApplicationHistory.objects.create(
+            application=application,
+            old_status=old_status,
+            new_status=new_status,
+            notes=(
+                f"Status changed from {valid_statuses[old_status]} "
+                f"to {valid_statuses[new_status]}."
+            )
+        )
+
+    return JsonResponse({
+        'success': True,
+        'message': 'Application status updated successfully.',
+        'status': valid_statuses[new_status],
+    })

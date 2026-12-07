@@ -5,7 +5,9 @@ from django.contrib.auth import login, logout
 from .models import UserProfile
 from django.db import transaction
 from django.contrib.auth.decorators import login_required
-from django. contrib  import messages
+from django.contrib  import messages
+from .forms import ProfileForm
+
 # Create your views here.
 def get_started(request):
     return HttpResponse("<h2> Welcome to your page</h2>")
@@ -66,3 +68,27 @@ def user_logout(request):
         messages.info(request,"you've been logged out")
         return redirect('login')
     return redirect('dashboard')
+
+@login_required
+def profile(request):
+    user_profile, created = UserProfile.objects.get_or_create(user=request.user)
+
+    if request.method == 'POST':
+        form = ProfileForm(
+            request.POST,
+            instance=user_profile,
+            user=request.user
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Profile updated successfully!')
+            return redirect('profile')
+
+    else:
+        form = ProfileForm(
+            instance=user_profile,
+            user=request.user
+        )
+
+    return render(request, 'account/profile.html', {'form': form})
