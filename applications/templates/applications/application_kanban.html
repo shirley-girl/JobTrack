@@ -1,0 +1,126 @@
+ {% extends 'main.html' %} {% block title %}Application Board | JobTrack{% endblock %} {% block content %}
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Application Board</h2>
+            <p class="text-secondary mb-0">
+                Track and manage your job applications.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'application_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-list-ul me-1"></i> List View
+            </a>
+
+            <a href="{% url 'application_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i> Add Application
+            </a>
+        </div>
+    </div>
+
+    <!-- CSRF Token for JavaScript requests -->
+    <form id="csrf-form" class="d-none">
+        {% csrf_token %}
+    </form>
+
+    <!-- Status Update Feedback -->
+    <div id="kanban-message" class="mb-3 small" role="status" aria-live="polite">
+    </div>
+
+    <!-- Kanban Board -->
+    <div class="kanban-board">
+
+        {% for column in kanban_columns %}
+
+        <div class="kanban-column">
+
+            <!-- Column Header -->
+            <div class="kanban-column-header">
+                <h6 class="fw-bold mb-0">
+                    {{ column.label }}
+                </h6>
+
+                <span class="badge bg-secondary-subtle text-secondary kanban-count">
+                        {{ column.applications|length }}
+                    </span>
+            </div>
+
+            <!-- Drop Area -->
+            <div class="kanban-column-body" data-status="{{ column.value }}">
+
+                <!-- Application Cards -->
+                {% for application in column.applications %}
+
+                <div class="card border-0 shadow-sm kanban-card" draggable="true" data-application-id="{{ application.pk }}" data-status="{{ application.status }}" data-update-url="{% url 'application_status_update' application.pk %}">
+
+                    <div class="card-body">
+
+                        <h6 class="fw-bold mb-1">
+                            {{ application.job_title }}
+                        </h6>
+
+                        <p class="text-secondary small mb-2">
+                            {{ application.company_name }}
+                        </p>
+
+                        {% if application.location %}
+                        <p class="small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i> {{ application.location }}
+                        </p>
+                        {% endif %}
+
+                        <p class="small text-secondary mb-3">
+                            <i class="bi bi-calendar3 me-1"></i> {{ application.date_applied|date:"d M Y" }}
+                        </p>
+
+                        <!-- Manual Status Update -->
+                        <label class="form-label small mb-1">
+                                    Change status
+                                </label>
+
+                        <select class="form-select form-select-sm kanban-status-select" data-application-id="{{ application.pk }}">
+
+                                    {% for status_value, status_label in status_choices %}
+                                        <option value="{{ status_value }}"
+                                            {% if application.status == status_value %}selected{% endif %}>
+                                            {{ status_label }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                        <!-- Application Actions -->
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+
+                            <a href="{% url 'application_detail' application.pk %}" class="small text-decoration-none">
+                                        View details
+                                    </a>
+
+                            <a href="{% url 'application_update' application.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit application">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                {% endfor %}
+
+                <!-- Empty Column Message -->
+                <div class="kanban-empty
+                        {% if column.applications %}d-none{% endif %}">
+                    No applications
+                </div>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

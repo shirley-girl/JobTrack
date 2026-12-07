@@ -1,0 +1,208 @@
+ {% extends 'main.html' %} {% block title %}JobTrack | Your Career, Organized{% endblock %} {% block content %}
+
+<!-- Hero Section -->
+<section class="home-hero rounded-4 p-4 p-lg-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <span class="badge rounded-pill bg-white text-primary mb-3 px-3 py-2">
+                YOUR CAREER, ORGANIZED
+            </span>
+
+            <h1 class="display-4 fw-bold text-white mb-3">
+                Your next opportunity deserves a better strategy.
+            </h1>
+
+            <p class="text-white-50 fs-5 mb-4">
+                Organize your job applications, track opportunities and stay ahead of every career milestone with JobTrack.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-4 fw-semibold">
+                    Get Started <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+                <a href="#features" class="btn btn-outline-light btn-lg px-4">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="d-flex flex-wrap gap-4 mt-4 text-white-50 small">
+                <span><i class="bi bi-check-circle me-1"></i> Organized applications</span>
+                <span><i class="bi bi-check-circle me-1"></i> Clear progress tracking</span>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="home-preview shadow-lg rounded-4 p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <small class="text-secondary">YOUR WORKSPACE</small>
+                        <h5 class="fw-bold mb-0">Application Overview</h5>
+                    </div>
+                    <i class="bi bi-grid-fill text-primary fs-3"></i>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="preview-stat">
+                            <i class="bi bi-briefcase text-primary"></i>
+                            <h3 class="fw-bold mt-2 mb-0">12</h3>
+                            <small class="text-secondary">Applications</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="preview-stat">
+                            <i class="bi bi-calendar-check text-warning"></i>
+                            <h3 class="fw-bold mt-2 mb-0">03</h3>
+                            <small class="text-secondary">Interviews</small>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold mb-3">Application progress</h6>
+
+                <div class="preview-progress mb-3">
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span>Software Developer</span>
+                        <span class="text-primary">Interview</span>
+                    </div>
+                    <div class="progress" style="height: 7px;">
+                        <div class="progress-bar bg-primary" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="preview-progress mb-3">
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span>Graduate Engineer</span>
+                        <span class="text-warning">Applied</span>
+                    </div>
+                    <div class="progress" style="height: 7px;">
+                        <div class="progress-bar bg-warning" style="width: 35%"></div>
+                    </div>
+                </div>
+
+                <div class="preview-progress">
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span>Backend Developer</span>
+                        <span class="text-success">Shortlisted</span>
+                    </div>
+                    <div class="progress" style="height: 7px;">
+                        <div class="progress-bar bg-success" style="width: 60%"></div>
+                    </div>
+                </div>
+
+                <p class="text-secondary small mt-4 mb-0">
+                    <i class="bi bi-info-circle me-1"></i> An illustrative preview of the JobTrack workspace.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="py-4 mb-5">
+    <div class="text-center mb-5">
+        <span class="section-label">WHY JOBTRACK?</span>
+        <h2 class="fw-bold mt-2">Everything you need in one place.</h2>
+        <p class="text-secondary">
+            Spend less time managing spreadsheets and more time preparing for your next opportunity.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 p-4 rounded-4">
+                <div class="feature-icon">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <h5 class="fw-bold mt-3">Application Tracking</h5>
+                <p class="text-secondary mb-0">
+                    Store job details, deadlines and application information in one organized workspace.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 p-4 rounded-4">
+                <div class="feature-icon">
+                    <i class="bi bi-kanban"></i>
+                </div>
+                <h5 class="fw-bold mt-3">Visual Progress</h5>
+                <p class="text-secondary mb-0">
+                    Move applications through different stages and see your progress at a glance.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 p-4 rounded-4">
+                <div class="feature-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <h5 class="fw-bold mt-3">Reminders</h5>
+                <p class="text-secondary mb-0">
+                    Keep track of interviews, assessments, deadlines and follow-ups.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 p-4 rounded-4">
+                <div class="feature-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h5 class="fw-bold mt-3">Progress Insights</h5>
+                <p class="text-secondary mb-0">
+                    Get a clearer picture of your job search and application activity.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works rounded-4 p-4 p-lg-5 mb-5">
+    <div class="text-center mb-4">
+        <span class="section-label">GET STARTED</span>
+        <h2 class="fw-bold mt-2">Your job search, simplified.</h2>
+    </div>
+
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="step-number">01</div>
+            <h5 class="fw-bold mt-3">Add applications</h5>
+            <p class="text-secondary">
+                Record the opportunities you apply for.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="step-number">02</div>
+            <h5 class="fw-bold mt-3">Track progress</h5>
+            <p class="text-secondary">
+                Monitor each application's current stage.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="step-number">03</div>
+            <h5 class="fw-bold mt-3">Stay prepared</h5>
+            <p class="text-secondary">
+                Keep important deadlines and next steps visible.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="text-center py-5 mb-3">
+    <h2 class="fw-bold">Ready to take control of your job search?</h2>
+    <p class="text-secondary mt-2">
+        Give every opportunity the attention it deserves.
+    </p>
+    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5 mt-2">
+        Create Your Account <i class="bi bi-arrow-right ms-2"></i>
+    </a>
+</section>
+
+{% endblock %}
